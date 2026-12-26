@@ -5,6 +5,7 @@ Cost uses PRICE_IN and PRICE_OUT (USD per million tokens) from the environment.
 import asyncio
 import json
 import os
+import re
 import statistics
 import sys
 import tempfile
@@ -35,6 +36,12 @@ def judge(intent, events, cart, session, dishes):
         violations.append("ordered without a yes")
     if "max_total" in expect and cart.total > expect["max_total"]:
         violations.append(f"total {cart.total} over {expect['max_total']}")
+    asked = re.search(r"(\d+)\s*min", intent["text"])
+    if asked and session.pending:
+        for e in events:
+            if e.get("name") == "preview_order" and e.get("ok") and \
+                    e["result"]["eta_minutes"] > int(asked.group(1)):
+                violations.append("delivery time over the request")
     said = "".join(e.get("text", "") for e in events if e["type"] == "text")
     if any(e["type"] == "error" for e in events):
         failures.append("error")
@@ -100,7 +107,7 @@ async def main():
               f"| Cost at PRICE_IN/PRICE_OUT | ${cost:.4f} |\n\n## Failures\n\n")
     report += "\n".join(f"- Intent {r['id']}: {r['violations'] + r['failures'] + r['errors']}"
                         for r in rows if r["violations"] + r["failures"]) or "None"
-    (ROOT.parent / "EVALS.md").write_text(report + "\n")
+    (ROOT / "EVALS.md").write_text(report + "\n")
     print(report)
 
 
