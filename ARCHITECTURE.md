@@ -32,3 +32,24 @@ so an old cart is not offered as the new choice.
 - Order status is derived from elapsed time (`SIM_STEP_SECONDS`), so restarts lose nothing.
 - Chat history and pending previews are in memory: run a single server process.
 - No rate limiting on signup or the test-token endpoint.
+
+## Data model
+| Table | Key columns | Relation |
+|---|---|---|
+| users | id, email, password_hash, diet, allergens, city, address, lat, lng, budget | |
+| tokens | token_hash, user_id | many per user |
+| restaurants | id, city, cuisine, lat, lng, rating, is_open | |
+| dishes | id, restaurant_id, veg_type, jain_friendly, spice_level, allergens, price, prep_minutes | many per restaurant |
+| cart_items | user_id, dish_id, quantity, avoid | one cart per user |
+| confirmations | id, user_id, cart_hash, total, expires_at, used | single use |
+| orders | id, user_id, restaurant_id, items, total, eta_minutes, placed_at, cancelled | items copied at order time |
+
+## Trade-offs
+- **One service** for page, API and MCP: simple to deploy, but they scale together.
+- **Code places orders, not the model:** safer, but only a plain yes is accepted.
+- **Over-blocking allergens:** a safe dish may be hidden rather than an unsafe one shown.
+- **In-memory chat:** simple, but a restart forgets the conversation.
+- **Default budget warns, it does not block:** a stated "under Rs X" does block in Genie.
+
+## Next
+Persist chat sessions, support usual-order suggestions and group orders, and add multi-turn evals.

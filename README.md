@@ -12,6 +12,23 @@ Order food from Twiggy's own chat agent or from any MCP-capable assistant, with 
 2. Type: `something spicy under 300, no peanuts`
 3. Check the cart preview, then reply `yes`.
 
+## Test login
+Email `demo@twiggy.test`, password `twiggy-demo-1` (vegetarian, peanut allergy, Bengaluru).
+
+## Feature status
+| Item | Status |
+|---|---|
+| M1 Auth and profile | Done (profile editing is API only) |
+| M2 Commerce API | Done (`open_hours` not enforced; `is_open` is) |
+| M3 MCP server | Done |
+| M4 Genie agent | Done; 24/30 on sample intents |
+| M5 Guardrails | Done |
+| M6 Evals | Done; single-turn, 30 intents |
+| G1 Streaming and tool trace | Done |
+| G2 Preference memory | Partial: order history tool only |
+| G3 Live tracking in chat | Done (server-sent events) |
+| Voice, Hinglish | Implemented, lightly tested |
+
 ## What's inside
 | Piece | What it does |
 |---|---|
@@ -106,7 +123,7 @@ On PowerShell use `$env:LLM_API_KEY="..."`. Then open http://localhost:8000.
     pip install pytest
     pytest -q
 
-13 tests passed at the last run, covering safety rules, the API and MCP layer, and agent confirmation.
+14 tests passed at the last run, covering safety rules, the API and MCP layer, and agent confirmation.
 
 ## Evals
     python evals/run_evals.py 30     # optional: PRICE_IN, PRICE_OUT, EVAL_DELAY
@@ -145,5 +162,9 @@ Streaming replies with tool trace, order history, live status, voice input and s
     evals/     Eval script
     tests/     Automated tests
 
-## AI assistance
-Built with AI assistance (Claude).
+## AI usage log
+| Date | Tool | Used for |
+|---|---|---|
+| 27 Dec | Claude | Initial backend, MCP server, agent, web page, tests and docs |
+| 27 Dec | Claude | Fixes: model retries, spice rule, old-cart previews, Hinglish allergens |
+| 27 Dec | Gemini | The model that runs Genie |
