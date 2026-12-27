@@ -29,7 +29,7 @@ SYSTEM = """You are Genie, Twiggy's food ordering assistant.
 HIDDEN = {"place_order"}
 YES = re.compile(r"\s*(yes|yes please|y|confirm|confirmed|place (the )?order|place it|ok place it|"
                  r"haan|haan ji|ha|kar do|order kar do)\s*[.!]*\s*", re.I)
-NEGATION = re.compile(r"\b(no|not|without|allergic|allergy|avoid|free|nahi|bina)\b", re.I)
+NEGATION = re.compile(r"\b(no|not|without|allergic|allergy|avoid|free|nahi|nahin|mat|bina)\b", re.I)
 CAP = re.compile(r"\b(?:under|below|within|less than|max(?:imum)?)\s*(?:₹|rs\.?|inr)?\s*(\d{2,6})"
                  r"(?!\s*(?:min|minutes|mins|km|\d))", re.I)
 
