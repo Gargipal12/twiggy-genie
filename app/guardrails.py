@@ -14,8 +14,9 @@ SYNONYMS = {"peanuts": ("peanut",), "groundnut": ("peanut",), "groundnuts": ("pe
             "nut": ("peanut", "tree_nut"), "nuts": ("peanut", "tree_nut"),
             "tree nut": ("tree_nut",), "tree nuts": ("tree_nut",), "tree_nuts": ("tree_nut",),
             "milk": ("dairy",), "lactose": ("dairy",), "wheat": ("gluten",), "eggs": ("egg",),
-            "prawn": ("shellfish",), "prawns": ("shellfish",), "soya": ("soy",)}
-
+            "prawn": ("shellfish",), "prawns": ("shellfish",), "soya": ("soy",),
+            "moongphali": ("peanut",), "doodh": ("dairy",), "kaju": ("tree_nut",),
+            "badam": ("tree_nut",), "jhinga": ("shellfish",)} 
 
 @dataclass(frozen=True)
 class Dish:
